@@ -1,0 +1,39 @@
+{
+    "schemaVersion" : 1,
+    "id" : "kitech",
+    "version" : "${version}",
+    "name" : "kitech",
+    "description" : "industrial mod that merged from combination of sci-fi and magic",
+    "authors" : [
+        "TehnoTheDragon"
+    ],
+    "contact" : {
+    },
+    "license" : "MIT",
+    "icon" : "assets/kitech/icon.png",
+    "environment" : "*",
+    "entrypoints" : {
+        "fabric-datagen" : [
+            "me.tehnothedragon.kitech.KiTechDataGenerator"
+        ],
+        "client" : [
+            "me.tehnothedragon.client.kitech.KiTechClient"
+        ],
+        "main" : [
+            "me.tehnothedragon.kitech.KiTech"
+        ]
+    },
+    "mixins" : [
+        "kitech.mixins.json",
+        {
+            "config" : "kitech.client.mixins.json",
+            "environment" : "client"
+        }
+    ],
+    "depends" : {
+        "fabricloader" : ">=${loader_version}",
+        "fabric-language-kotlin" : ">=${kotlin_loader_version}",
+        "fabric" : "*",
+        "minecraft" : "${minecraft_version}"
+    }
+}
